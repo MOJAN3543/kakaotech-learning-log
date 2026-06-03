@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Phantom Todo</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bangers&family=Black+Han+Sans&family=Gugi&family=Noto+Sans+KR:wght@700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="todo-board" aria-labelledby="appTitle">
+        <div class="headline-panel">
+          <p class="headline-kicker">Take Your Tasks</p>
+          <h1 id="appTitle">Phantom Todo</h1>
+          <p class="headline-copy">오늘 처리할 일을 훔치듯 빠르게 정리해보자.</p>
+        </div>
+
+        <div class="date-navigator" aria-label="주간 Todo 날짜 선택">
+          <button
+            class="date-button"
+            id="previousDateButton"
+            type="button"
+            aria-label="이전 주차"
+          >
+            PREV WEEK
+          </button>
+          <time class="selected-date" id="selectedDateLabel"></time>
+          <button
+            class="date-button"
+            id="nextDateButton"
+            type="button"
+            aria-label="다음 주차"
+          >
+            NEXT WEEK
+          </button>
+        </div>
+
+        <div class="week-strip" id="weekDateList" aria-label="주간 날짜 목록"></div>
+
+        <form class="todo-form" id="todoForm" novalidate>
+          <label class="sr-only" for="todoInput">Todo 입력</label>
+          <input
+            id="todoInput"
+            class="todo-input"
+            type="text"
+            placeholder="새 Todo를 입력해줘"
+            autocomplete="off"
+          />
+          <button class="add-button" type="submit">ADD</button>
+        </form>
+
+        <p class="message" id="message" role="alert" aria-live="polite"></p>
+
+        <div class="filter-tabs" aria-label="Todo 상태 필터">
+          <button
+            class="filter-tab active"
+            type="button"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            전체
+          </button>
+          <button
+            class="filter-tab"
+            type="button"
+            data-filter="active"
+            aria-pressed="false"
+          >
+            진행 중
+          </button>
+          <button
+            class="filter-tab"
+            type="button"
+            data-filter="completed"
+            aria-pressed="false"
+          >
+            완료
+          </button>
+        </div>
+
+        <div class="list-header">
+          <span>Mission List</span>
+          <strong id="todoCount">0</strong>
+        </div>
+
+        <ul class="todo-list" id="todoList" aria-label="Todo 목록"></ul>
+      </section>
+    </main>
+
+    <div class="screen-slash" id="screenSlash" aria-hidden="true"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

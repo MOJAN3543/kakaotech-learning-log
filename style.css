@@ -1,0 +1,896 @@
+:root {
+  --black: #070707;
+  --dark: #151515;
+  --white: #ffffff;
+  --paper: #f5f1e9;
+  --red: #e60012;
+  --deep-red: #9d000b;
+  --yellow: #ffd42a;
+  --gray: #d7d7d7;
+  --shadow: 8px 8px 0 #000000;
+  --font-display: "Bangers", "Black Han Sans", Impact, sans-serif;
+  --font-korean-display: "Black Han Sans", "Gugi", sans-serif;
+  --font-ui: "Gugi", "Black Han Sans", sans-serif;
+  --font-body: "Noto Sans KR", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: var(--white);
+  font-family: var(--font-body);
+  background:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.82) 0 25%, transparent 25% 100%),
+    repeating-linear-gradient(
+      -18deg,
+      var(--red) 0 18px,
+      var(--deep-red) 18px 34px,
+      var(--black) 34px 46px
+    );
+  background-size: 100% 100%, 220px 220px;
+  animation: backgroundRush 12s linear infinite;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app-shell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+
+.todo-board {
+  position: relative;
+  width: min(920px, 100%);
+  padding: 30px;
+  background: var(--black);
+  border: 6px solid var(--white);
+  box-shadow: var(--shadow);
+  transform: rotate(-1deg);
+  animation: boardSnapIn 520ms cubic-bezier(0.2, 1.35, 0.35, 1) both;
+}
+
+.todo-board::selection,
+.todo-board *::selection {
+  color: var(--black);
+  background: var(--yellow);
+}
+
+.todo-board::before,
+.todo-board::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  background: var(--white);
+}
+
+.todo-board::before {
+  top: -24px;
+  right: 30px;
+  width: 190px;
+  height: 56px;
+  transform: skewX(-24deg);
+}
+
+.todo-board::after {
+  bottom: -22px;
+  left: 44px;
+  width: 250px;
+  height: 34px;
+  background: var(--red);
+  transform: skewX(28deg);
+}
+
+.headline-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 24px;
+  color: var(--black);
+  background: var(--white);
+  border: 5px solid var(--black);
+  box-shadow: 6px 6px 0 var(--red);
+  clip-path: polygon(0 0, 96% 0, 100% 70%, 92% 100%, 0 100%, 4% 58%);
+  animation: panelSmashIn 420ms cubic-bezier(0.18, 1.25, 0.4, 1) both;
+}
+
+.headline-panel::after {
+  position: absolute;
+  inset: -40% auto -40% -28%;
+  width: 26%;
+  content: "";
+  background: rgba(230, 0, 18, 0.85);
+  transform: skewX(-24deg);
+  animation: slashSweep 1200ms 240ms ease-out both;
+  pointer-events: none;
+}
+
+.headline-kicker {
+  margin: 0 0 4px;
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 3vw, 1.7rem);
+  letter-spacing: 0;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 var(--black);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  line-height: 0.9;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  animation: titleJolt 680ms 220ms steps(2, end) both;
+}
+
+h1::first-letter {
+  color: var(--red);
+  text-shadow:
+    4px 0 0 var(--black),
+    7px 0 0 var(--yellow);
+}
+
+.headline-copy {
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px 0 0;
+  padding: 6px 14px;
+  color: var(--white);
+  font-family: var(--font-korean-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  background: var(--black);
+  transform: rotate(-1deg);
+}
+
+.date-navigator {
+  --panel-skew: -6deg;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 14px;
+  color: var(--black);
+  background: var(--white);
+  border: 5px solid var(--black);
+  box-shadow: 6px 6px 0 var(--red);
+  transform: skewX(-6deg);
+  animation: panelKickIn 360ms 110ms ease-out both;
+}
+
+.date-navigator::after,
+.list-header::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    110deg,
+    transparent 0 42%,
+    rgba(255, 212, 42, 0.72) 42% 52%,
+    transparent 52% 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  animation: highlightCut 1600ms 400ms ease-out both;
+  pointer-events: none;
+}
+
+.date-button {
+  position: relative;
+  overflow: hidden;
+  min-width: 118px;
+  min-height: 44px;
+  color: var(--white);
+  background: var(--black);
+  border: 4px solid var(--red);
+  box-shadow: 3px 3px 0 var(--black);
+  font-family: var(--font-display);
+  font-size: 1rem;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+  transform: skewX(-8deg);
+}
+
+.date-button:hover {
+  color: var(--black);
+  background: var(--yellow);
+  box-shadow: 3px 3px 0 var(--red);
+  transform: translate(-2px, -2px) skewX(-8deg);
+  animation: buttonJab 220ms ease-out both;
+}
+
+.selected-date {
+  color: var(--black);
+  font-family: var(--font-korean-display);
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  transform: skewX(6deg);
+}
+
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.week-date-button {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  gap: 4px;
+  min-height: 92px;
+  padding: 10px 8px;
+  color: var(--black);
+  background: var(--paper);
+  border: 4px solid var(--black);
+  box-shadow: 4px 4px 0 var(--white);
+  font-family: var(--font-ui);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+  transform: skewX(-7deg);
+  animation: todoCardPop 260ms cubic-bezier(0.2, 1.35, 0.35, 1) both;
+}
+
+.week-date-button::before {
+  position: absolute;
+  inset: 0 auto 0 -38%;
+  width: 26%;
+  content: "";
+  background: rgba(230, 0, 18, 0.72);
+  transform: skewX(-20deg);
+  transition: left 180ms ease;
+  pointer-events: none;
+}
+
+.week-date-button:hover,
+.week-date-button.selected {
+  color: var(--white);
+  background: var(--red);
+  box-shadow: 5px 5px 0 var(--yellow);
+  transform: translate(-2px, -2px) skewX(-7deg);
+  animation: weekCardSnap 260ms steps(2, end) both;
+}
+
+.week-date-button:hover::before,
+.week-date-button.selected::before {
+  left: 118%;
+}
+
+.week-date-button.today {
+  outline: 4px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.week-date-button.today .week-day {
+  color: var(--red);
+}
+
+.week-date-button.selected .week-day,
+.week-date-button.selected .week-count,
+.week-date-button:hover .week-day,
+.week-date-button:hover .week-count {
+  color: var(--yellow);
+}
+
+.week-day,
+.week-date,
+.week-count {
+  position: relative;
+  transform: skewX(7deg);
+}
+
+.week-day {
+  font-size: 0.85rem;
+  color: var(--deep-red);
+}
+
+.week-date {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 4vw, 2.05rem);
+  line-height: 1;
+}
+
+.week-count {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--black);
+}
+
+.todo-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.todo-input {
+  width: 100%;
+  min-height: 58px;
+  padding: 0 18px;
+  color: var(--black);
+  font-family: var(--font-body);
+  font-weight: 900;
+  background: var(--paper);
+  border: 5px solid var(--black);
+  outline: 4px solid var(--white);
+  box-shadow: 5px 5px 0 var(--red);
+}
+
+.todo-input:focus {
+  outline-color: var(--yellow);
+}
+
+.todo-edit-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 14px;
+  color: var(--black);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 900;
+  background: var(--white);
+  border: 4px solid var(--black);
+  outline: 3px solid var(--red);
+  box-shadow: 4px 4px 0 var(--black);
+}
+
+.todo-edit-input:focus {
+  outline-color: var(--yellow);
+}
+
+.add-button,
+.todo-action {
+  position: relative;
+  overflow: hidden;
+  min-height: 52px;
+  color: var(--white);
+  background: var(--red);
+  border: 4px solid var(--black);
+  box-shadow: 4px 4px 0 var(--white);
+  font-family: var(--font-ui);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.add-button {
+  min-width: 110px;
+  padding: 0 24px;
+  font-size: 1.35rem;
+  transform: skewX(-10deg);
+}
+
+.add-button:hover,
+.todo-action:hover {
+  background: var(--black);
+  box-shadow: 4px 4px 0 var(--yellow);
+  transform: translate(-2px, -2px) skewX(-10deg);
+  animation: buttonJab 220ms ease-out both;
+}
+
+.message {
+  min-height: 28px;
+  margin: 18px 0 6px;
+  color: var(--yellow);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 900;
+  animation: messageFlash 240ms ease-out both;
+}
+
+.filter-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.filter-tab {
+  position: relative;
+  overflow: hidden;
+  min-height: 46px;
+  color: var(--white);
+  background: var(--black);
+  border: 4px solid var(--white);
+  box-shadow: 4px 4px 0 var(--red);
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+  transform: skewX(-12deg);
+}
+
+.filter-tab:hover,
+.filter-tab.active {
+  color: var(--black);
+  background: var(--yellow);
+  border-color: var(--black);
+  box-shadow: 5px 5px 0 var(--white);
+  transform: translate(-2px, -2px) skewX(-12deg);
+  animation: buttonJab 220ms ease-out both;
+}
+
+.filter-tab.active {
+  outline: 4px solid var(--red);
+}
+
+.list-header {
+  --panel-skew: -8deg;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 12px 18px;
+  color: var(--black);
+  background: var(--white);
+  border: 4px solid var(--black);
+  box-shadow: 5px 5px 0 var(--red);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  text-transform: uppercase;
+  transform: skewX(-8deg);
+  animation: panelKickIn 360ms 160ms ease-out both;
+}
+
+.list-header > * {
+  transform: skewX(8deg);
+}
+
+.todo-list {
+  display: grid;
+  gap: 16px;
+  padding: 0;
+  margin: 24px 0 0;
+  list-style: none;
+}
+
+.todo-item {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 16px;
+  color: var(--black);
+  background: var(--paper);
+  border: 5px solid var(--black);
+  box-shadow: 6px 6px 0 var(--white);
+  clip-path: polygon(0 0, 98% 0, 100% 22%, 96% 100%, 0 100%, 2% 72%);
+  animation: todoCardPop 260ms cubic-bezier(0.2, 1.35, 0.35, 1) both;
+}
+
+.todo-item::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -28%;
+  width: 18%;
+  content: "";
+  background: rgba(230, 0, 18, 0.72);
+  transform: skewX(-20deg);
+  animation: todoSlashIn 520ms ease-out both;
+  pointer-events: none;
+}
+
+.todo-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+.todo-item.completed .todo-text {
+  color: #555555;
+  text-decoration: line-through;
+  text-decoration-thickness: 4px;
+  text-decoration-color: var(--red);
+  animation: completedStamp 260ms ease-out both;
+}
+
+.todo-item.editing {
+  background: var(--yellow);
+  box-shadow: 6px 6px 0 var(--red);
+  animation: editPulse 700ms ease-in-out infinite alternate;
+}
+
+.todo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.todo-action {
+  min-width: 66px;
+  min-height: 42px;
+  padding: 0 12px;
+  font-size: 0.95rem;
+  box-shadow: 3px 3px 0 var(--black);
+  text-transform: uppercase;
+}
+
+.todo-action.edit {
+  background: var(--black);
+}
+
+.todo-action.complete {
+  background: var(--deep-red);
+}
+
+.todo-action.delete {
+  background: var(--white);
+  color: var(--black);
+}
+
+.todo-action.save {
+  background: var(--red);
+}
+
+.todo-action.cancel {
+  background: var(--black);
+}
+
+.empty-state {
+  position: relative;
+  overflow: hidden;
+  padding: 20px;
+  color: var(--white);
+  background: var(--red);
+  border: 5px solid var(--black);
+  box-shadow: 6px 6px 0 var(--white);
+  font-family: var(--font-korean-display);
+  font-weight: 900;
+  text-align: center;
+  animation: todoCardPop 260ms cubic-bezier(0.2, 1.35, 0.35, 1) both;
+}
+
+.screen-slash {
+  position: fixed;
+  inset: -18% -28%;
+  z-index: 20;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 68% 44%, var(--black) 0 3px, transparent 4px),
+    linear-gradient(115deg, transparent 0 36%, var(--white) 36% 42%, transparent 42% 100%),
+    linear-gradient(115deg, transparent 0 45%, var(--red) 45% 58%, transparent 58% 100%),
+    linear-gradient(115deg, transparent 0 62%, var(--black) 62% 68%, transparent 68% 100%);
+  background-size: 18px 18px, auto, auto, auto;
+  transform: translateX(-120%) skewX(-16deg);
+}
+
+.screen-slash.is-active {
+  animation: screenSlashCut 520ms cubic-bezier(0.18, 0.84, 0.34, 1) both;
+}
+
+@keyframes backgroundRush {
+  from {
+    background-position: 0 0, 0 0;
+  }
+
+  to {
+    background-position: 0 0, 220px 0;
+  }
+}
+
+@keyframes boardSnapIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) rotate(-4deg) skewX(-3deg);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translateY(-4px) rotate(1deg) skewX(2deg);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(-1deg) skewX(0);
+  }
+}
+
+@keyframes panelSmashIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px) rotate(-3deg) scaleX(0.94);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0) scaleX(1);
+  }
+}
+
+@keyframes panelKickIn {
+  0% {
+    opacity: 0;
+    transform: translateX(20px) skewX(var(--panel-skew));
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) skewX(var(--panel-skew));
+  }
+}
+
+@keyframes slashSweep {
+  0% {
+    left: -34%;
+  }
+
+  100% {
+    left: 130%;
+  }
+}
+
+@keyframes highlightCut {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+
+  100% {
+    transform: translateX(120%) skewX(-18deg);
+  }
+}
+
+@keyframes titleJolt {
+  0% {
+    transform: translateX(-6px) skewX(-4deg);
+    text-shadow: 6px 0 0 var(--red);
+  }
+
+  50% {
+    transform: translateX(4px) skewX(3deg);
+    text-shadow: -6px 0 0 var(--yellow);
+  }
+
+  100% {
+    transform: translateX(0) skewX(0);
+    text-shadow: none;
+  }
+}
+
+@keyframes weekCardSnap {
+  0% {
+    filter: saturate(1);
+  }
+
+  50% {
+    filter: saturate(1.8) contrast(1.35);
+  }
+
+  100% {
+    filter: saturate(1);
+  }
+}
+
+@keyframes buttonJab {
+  0% {
+    filter: contrast(1);
+  }
+
+  45% {
+    filter: contrast(1.45);
+  }
+
+  100% {
+    filter: contrast(1);
+  }
+}
+
+@keyframes messageFlash {
+  0% {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes todoCardPop {
+  0% {
+    opacity: 0;
+    transform: translateX(-22px) rotate(-2deg) scale(0.98);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translateX(4px) rotate(1deg) scale(1.01);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateX(0) rotate(0) scale(1);
+  }
+}
+
+@keyframes todoSlashIn {
+  0% {
+    left: -30%;
+  }
+
+  100% {
+    left: 118%;
+  }
+}
+
+@keyframes completedStamp {
+  0% {
+    transform: scaleX(0.96) skewX(-6deg);
+  }
+
+  100% {
+    transform: scaleX(1) skewX(0);
+  }
+}
+
+@keyframes editPulse {
+  from {
+    box-shadow: 6px 6px 0 var(--red);
+  }
+
+  to {
+    box-shadow: 9px 9px 0 var(--white);
+  }
+}
+
+@keyframes screenSlashCut {
+  0% {
+    opacity: 0;
+    transform: translateX(-120%) skewX(-16deg);
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  78% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(120%) skewX(-16deg);
+  }
+}
+
+@media (max-width: 720px) {
+  .todo-board {
+    padding: 20px;
+    transform: none;
+    animation: none;
+  }
+
+  .todo-form,
+  .todo-item {
+    grid-template-columns: 1fr;
+  }
+
+  .add-button,
+  .todo-action {
+    width: 100%;
+  }
+
+  .todo-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .filter-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .week-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .date-navigator {
+    grid-template-columns: 1fr;
+    transform: none;
+    animation: none;
+  }
+
+  .selected-date {
+    order: -1;
+    transform: none;
+  }
+
+  .week-date-button {
+    transform: none;
+  }
+
+  .week-date-button:hover,
+  .week-date-button.selected {
+    transform: translate(-2px, -2px);
+  }
+
+  .week-day,
+  .week-date,
+  .week-count {
+    transform: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-shell {
+    padding: 18px 10px;
+  }
+
+  .todo-board {
+    border-width: 4px;
+    box-shadow: 5px 5px 0 #000000;
+  }
+
+  .headline-panel {
+    padding: 18px 16px;
+  }
+
+  .todo-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .week-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}

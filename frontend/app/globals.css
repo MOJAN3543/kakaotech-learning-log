@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #171321;
+  --muted: #746b85;
+  --surface: #ffffff;
+  --surface-soft: #fbfaff;
+  --line: #eee8f8;
+  --line-strong: #e7defa;
+  --brand: #672be0;
+  --brand-strong: #5621c5;
+  --success: #2f9364;
+  --danger: #c43d5a;
+  background: #f7f5fb;
+  color: var(--ink);
+  font-family: "Avenir Next", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100svh;
+  margin: 0;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+@keyframes board-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.board-shell {
+  animation: board-in 420ms ease-out both;
+}
